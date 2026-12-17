@@ -220,10 +220,16 @@ else
 
     echo "[INFO] Found ${#tck_files[@]} .tck files in $resolved_tcks_dir"
 
+    # neuro/tcks keeps the bundles in its own tcks/ folder inside the output folder.
+    mkdir -p "${outputdir}/tcks"
     for tract_file in "${tck_files[@]}"; do
-        output_track="${outputdir}/$(basename "${tract_file}")"
+        output_track="${outputdir}/tcks/$(basename "${tract_file}")"
         run_one_tract "$tract_file" "$output_track"
     done
+
+    # transformed/tcks.json: name, file name and streamline count of each bundle
+    singularity exec -e docker://brainlife/dipy:1.4.1 \
+        python3 "${SCRIPT_DIR}/make_tcks_json.py" "$outputdir"
 fi
 
 echo "[INFO] Done"

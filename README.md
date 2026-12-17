@@ -229,8 +229,10 @@ transformed/track.tck
 Each input `.tck` file is transformed independently and saved to:
 
 ```bash
-transformed/<basename_of_each_input_file>
+transformed/tcks/<basename_of_each_input_file>
 ```
+
+and `transformed/tcks.json` lists each bundle's name, file name and streamline count, as the `neuro/tcks` datatype expects.
 
 ---
 
